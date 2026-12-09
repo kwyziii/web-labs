@@ -129,7 +129,7 @@ nextBtn.addEventListener('click', function () {
       }
 
       const allAnswers = Array.from(answersRow.children);
-
+      console.log(allAnswers)
       setTimeout(function () {
         if (ans.correct) {
           marker.textContent = '✔';

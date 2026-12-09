@@ -1,4 +1,3 @@
-/* Oswald ExtraLight (200) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-ExtraLight.woff2') format('woff2');
@@ -7,7 +6,6 @@
   font-display: swap;
 }
 
-/* Oswald Light (300) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-Light.woff2') format('woff2');
@@ -16,7 +14,6 @@
   font-display: swap;
 }
 
-/* Oswald Regular (400) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-Regular.woff2') format('woff2');
@@ -25,7 +22,6 @@
   font-display: swap;
 }
 
-/* Oswald Medium (500) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-Medium.woff2') format('woff2');
@@ -34,7 +30,6 @@
   font-display: swap;
 }
 
-/* Oswald SemiBold (600) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-SemiBold.woff2') format('woff2');
@@ -43,7 +38,6 @@
   font-display: swap;
 }
 
-/* Oswald Bold (700) */
 @font-face {
   font-family: 'Oswald';
   src: url('./fonts/Oswald-Bold.woff2') format('woff2');
@@ -125,7 +119,7 @@ body {
   padding-inline: 30px;
 }
 
-/* Простой логотип на чистом CSS: синий фон + белый текст */
+
 .header__logo {
   width: 48px;
   height: 36px;
@@ -259,7 +253,7 @@ body {
   background-color: #242a30;
 }
 
-/* Подвал сайта (Footer) */
+/* Подвал сайта */
 .footer {
   background-color: #131619;
   border-top: 1px solid #242a30;
