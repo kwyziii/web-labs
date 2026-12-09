@@ -151,6 +151,36 @@ function makeInteractive(el) {
     if (hasMoved) {
       el.style.left = `${e.clientX - offsetX}px`;
       el.style.top = `${e.clientY - offsetY}px`;
+
+
+      const elemRect = el.getBoundingClientRect();
+      const centerX = elemRect.left + elemRect.width / 2;
+      const centerY = elemRect.top + elemRect.height / 2;
+
+      const rect3 = block3.getBoundingClientRect();
+      const rect2 = block2.getBoundingClientRect();
+
+      const inBlock3 =
+        centerX >= rect3.left &&
+        centerX <= rect3.right &&
+        centerY >= rect3.top &&
+        centerY <= rect3.bottom;
+
+      const inBlock2 =
+        centerX >= rect2.left &&
+        centerX <= rect2.right &&
+        centerY >= rect2.top &&
+        centerY <= rect2.bottom;
+
+
+        if (inBlock3) {
+        el.style.border = '3px solid red';
+      } else if (inBlock2) {
+        el.style.border = '3px solid green';
+      } else {
+        el.style.border = 'none';
+      }
+        
     }
   });
 

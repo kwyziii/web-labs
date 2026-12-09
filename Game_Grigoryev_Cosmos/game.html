@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игра «Космос»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <a href="../index.html#welcome" class="header__logo">AG</a>
+
+    <nav class="header__menu menu">
+      <ul class="menu__list">
+        <li class="menu__item"><a href="../index.html#welcome" class="menu__link">Главная</a></li>
+        <li class="menu__item"><a href="../index.html#about" class="menu__link">Обо мне</a></li>
+        <li class="menu__item"><a href="../index.html#hobbies" class="menu__link">Мои увлечения</a></li>
+        <li class="menu__item"><a href="../index.html#gallery" class="menu__link">Галерея</a></li>
+        <li class="menu__item"><a href="../index.html#contacts" class="menu__link">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__burger-button" id="burgerBtn" type="button" aria-label="Меню">
+        <span class="header__burger-button-line"></span>
+        <span class="header__burger-button-line"></span>
+        <span class="header__burger-button-line"></span>
+      </button>
+
+      <nav class="header__labs-menu labs-menu" id="labsMenu">
+        <p class="labs-menu__title">Разделы страницы</p>
+        <ul class="labs-menu__list labs-menu__list--mobile-nav">
+          <li class="labs-menu__item"><a href="../index.html#welcome" class="labs-menu__link">Главная</a></li>
+          <li class="labs-menu__item"><a href="../index.html#about" class="labs-menu__link">Обо мне</a></li>
+          <li class="labs-menu__item"><a href="../index.html#hobbies" class="labs-menu__link">Мои увлечения</a></li>
+          <li class="labs-menu__item"><a href="../index.html#gallery" class="labs-menu__link">Галерея</a></li>
+          <li class="labs-menu__item"><a href="../index.html#contacts" class="labs-menu__link">Контакты</a></li>
+        </ul>
+
+        <p class="labs-menu__title">Лабораторные работы</p>
+        <ul class="labs-menu__list">
+          <li class="labs-menu__item"><a href="../lab2/lab2.html" class="labs-menu__link">Лабораторная работа №2</a></li>
+          <li class="labs-menu__item"><a href="../lab3/lab3.html" class="labs-menu__link">Лабораторная работа №3</a></li>
+          <li class="labs-menu__item"><a href="../lab6/lab6.html" class="labs-menu__link">Лабораторная работа №6</a></li>
+          <li class="labs-menu__item"><a href="index.html" class="labs-menu__link">Курсовая «Космос»</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cosmos-page">
+    <section class="cosmos-card cosmos-card--wide">
+      <div class="hud">
+        <div class="hud__item">
+          <span class="hud__label">Пилот</span>
+          <strong class="hud__value" id="hudPlayer">—</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Уровень</span>
+          <strong class="hud__value" id="hudLevel">1 / 3</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Раунд</span>
+          <strong class="hud__value" id="hudRound">1 / 3</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Сложность</span>
+          <strong class="hud__value" id="hudDifficulty">—</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Баллы</span>
+          <strong class="hud__value hud__value--accent" id="hudScore">0</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Штрафы</span>
+          <strong class="hud__value hud__value--danger" id="hudPenalties">0</strong>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Время</span>
+          <strong class="hud__value" id="hudTimer">02:30</strong>
+        </div>
+      </div>
+
+      <div class="task-bar">
+        <div>
+          <h1 class="task-bar__title" id="taskTitle">Уровень 1</h1>
+          <p class="task-bar__text" id="taskInstruction">Подготовка задания...</p>
+        </div>
+        <div class="task-bar__timer" id="taskSubTimer">0.00 с</div>
+      </div>
+
+      <div class="arena-wrapper">
+        <div class="arena" id="gameArena"></div>
+
+        <div class="level-modal level-modal--hidden" id="levelModal">
+          <div class="level-modal__box">
+            <h2 class="level-modal__title" id="modalTitle">Уровень завершён</h2>
+            <p class="level-modal__text" id="modalText"></p>
+            <p class="level-modal__stats" id="modalStats"></p>
+            <div class="btn-row btn-row--center">
+              <button class="btn btn--primary" id="modalNextBtn" type="button">Следующий уровень</button>
+              <button class="btn btn--secondary" id="modalRetryBtn" type="button">Повторить уровень</button>
+              <button class="btn btn--danger" id="modalFinishBtn" type="button">В рейтинг</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback-bar" id="roundFeedback">Готовы к выполнению задания.</div>
+
+      <div class="controls-bar">
+        <div class="controls-bar__group" id="levelControls"></div>
+        <div class="controls-bar__group">
+          <button class="btn btn--secondary" id="prevLevelBtn" type="button"></button>
+          <button class="btn btn--secondary" id="nextLevelBtn" type="button"></button>
+          <button class="btn btn--secondary" id="finishLevelBtn" type="button">Завершить уровень</button>
+          <button class="btn btn--danger" id="finishGameBtn" type="button">Завершить игру</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bottom">
+      <p class="footer__copyright">Курсовая работа «Космос» • Григорьев Артём</p>
+    </div>
+  </footer>
+
+  <script src="js/header.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

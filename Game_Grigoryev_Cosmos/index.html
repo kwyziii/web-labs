@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космос — Курсовая работа</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <a href="../index.html#welcome" class="header__logo">AG</a>
+
+    <nav class="header__menu menu">
+      <ul class="menu__list">
+        <li class="menu__item"><a href="../index.html#welcome" class="menu__link">Главная</a></li>
+        <li class="menu__item"><a href="../index.html#about" class="menu__link">Обо мне</a></li>
+        <li class="menu__item"><a href="../index.html#hobbies" class="menu__link">Мои увлечения</a></li>
+        <li class="menu__item"><a href="../index.html#gallery" class="menu__link">Галерея</a></li>
+        <li class="menu__item"><a href="../index.html#contacts" class="menu__link">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__burger-button" id="burgerBtn" type="button" aria-label="Меню">
+        <span class="header__burger-button-line"></span>
+        <span class="header__burger-button-line"></span>
+        <span class="header__burger-button-line"></span>
+      </button>
+
+      <nav class="header__labs-menu labs-menu" id="labsMenu">
+        <p class="labs-menu__title">Разделы страницы</p>
+        <ul class="labs-menu__list labs-menu__list--mobile-nav">
+          <li class="labs-menu__item"><a href="../index.html#welcome" class="labs-menu__link">Главная</a></li>
+          <li class="labs-menu__item"><a href="../index.html#about" class="labs-menu__link">Обо мне</a></li>
+          <li class="labs-menu__item"><a href="../index.html#hobbies" class="labs-menu__link">Мои увлечения</a></li>
+          <li class="labs-menu__item"><a href="../index.html#gallery" class="labs-menu__link">Галерея</a></li>
+          <li class="labs-menu__item"><a href="../index.html#contacts" class="labs-menu__link">Контакты</a></li>
+        </ul>
+
+        <p class="labs-menu__title">Лабораторные работы</p>
+        <ul class="labs-menu__list">
+          <li class="labs-menu__item"><a href="../lab2/lab2.html" class="labs-menu__link">Лабораторная работа №2</a></li>
+          <li class="labs-menu__item"><a href="../lab3/lab3.html" class="labs-menu__link">Лабораторная работа №3</a></li>
+          <li class="labs-menu__item"><a href="../lab6/lab6.html" class="labs-menu__link">Лабораторная работа №6</a></li>
+          <li class="labs-menu__item"><a href="index.html" class="labs-menu__link">Курсовая «Космос»</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cosmos-page">
+    <section class="cosmos-card cosmos-card--narrow">
+      <div class="cosmos-badge">Игровое приложение</div>
+      <h1 class="cosmos-title">КОСМОС</h1>
+      <p class="cosmos-subtitle">
+        Пройдите 3 уровня космической подготовки: перехват объектов по времени, полёт по звёздной дорожке и прокладка гиперкурса.
+      </p>
+
+      <form class="auth-form" id="startForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="playerName">Имя пилота</label>
+          <input
+            class="form-input"
+            type="text"
+            id="playerName"
+            maxlength="20"
+            placeholder="Введите ваше имя"
+            autocomplete="off"
+            required
+          >
+          <p class="form-error" id="authError"></p>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Уровень сложности</span>
+          <div class="difficulty-grid">
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="easy">
+              <span class="difficulty-box">
+                <strong>Лёгкий</strong>
+                <small>180 с • ×1.0 баллы</small>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="medium" checked>
+              <span class="difficulty-box">
+                <strong>Средний</strong>
+                <small>150 с • ×1.3 баллы</small>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="hard">
+              <span class="difficulty-box">
+                <strong>Сложный</strong>
+                <small>120 с • ×1.6 баллы</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--primary" type="submit">Начать игру</button>
+          <a class="btn btn--secondary" href="rating.html">Рейтинг игроков</a>
+        </div>
+      </form>
+
+      <div class="rules-box">
+        <h2 class="rules-box__title">Краткие правила</h2>
+        <ul class="rules-box__list">
+          <li><strong>Уровень 1:</strong> нажмите <code>Пробел</code> для старта раунда и остановите нужную летящую фигуру ровно в заданное время (двойной клик по фигуре или клик + клавиша <code>Пробел</code>).</li>
+          <li><strong>Уровень 2:</strong> кликните по области «Старт» и проведите корабль мышью по дорожке, пересекая маяки и финиш точно в указанные секунды.</li>
+          <li><strong>Уровень 3:</strong> выберите планеты в нужном порядке (ЛКМ — выбрать, ПКМ — отменить последнюю) и запустите ракету по кривому маршруту.</li>
+          <li>Для перехода на следующий уровень нужно успешно пройти минимум 2 из 3 раундов. При счёте <code>-50</code> или окончании времени игра завершается.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bottom">
+      <p class="footer__copyright">Курсовая работа «Космос» • Григорьев Артём</p>
+    </div>
+  </footer>
+
+  <script src="js/header.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
