@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: 'Oswald';
   src: url('../../fonts/Oswald-Light.woff2') format('woff2');
@@ -291,7 +290,6 @@ body {
   font-weight: 500;
 }
 
-/* Форма авторизации */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -363,7 +361,6 @@ body {
   background-color: rgba(59, 130, 246, 0.14);
 }
 
-/* ===== Кнопки ===== */
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -422,7 +419,6 @@ body {
   background-color: rgba(239, 68, 68, 0.28);
 }
 
-/* ===== Правила ===== */
 .rules-box {
   background-color: #0d0f12;
   border: 1px solid #242a30;
@@ -453,7 +449,6 @@ body {
   font-size: 13px;
 }
 
-/* ===== Игровая панель (HUD) ===== */
 .hud {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -508,15 +503,15 @@ body {
 }
 
 .task-bar__text {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 300;
   color: #f3f4f6;
 }
 
 .task-bar__timer {
-  min-width: 96px;
+  min-width: 102px;
   text-align: center;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 600;
   background-color: #0d0f12;
   border: 1px solid #2e343b;
@@ -537,14 +532,20 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 720 / 420;
-  background-color: #090c14;
+  background-color: #050814;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 24%, #ffffff, transparent),
-    radial-gradient(1px 1px at 34% 72%, #cbd5e1, transparent),
-    radial-gradient(1.5px 1.5px at 58% 18%, #ffffff, transparent),
-    radial-gradient(1px 1px at 79% 64%, #93c5fd, transparent),
-    radial-gradient(1.5px 1.5px at 88% 28%, #ffffff, transparent),
-    radial-gradient(1px 1px at 22% 85%, #cbd5e1, transparent);
+    radial-gradient(ellipse at 20% 25%, rgba(56, 189, 248, 0.14), transparent 50%),
+    radial-gradient(ellipse at 82% 75%, rgba(168, 85, 247, 0.15), transparent 52%),
+    radial-gradient(1.5px 1.5px at 8% 18%, #ffffff, transparent),
+    radial-gradient(1px 1px at 18% 64%, #cbd5e1, transparent),
+    radial-gradient(1.5px 1.5px at 31% 22%, #93c5fd, transparent),
+    radial-gradient(1px 1px at 44% 81%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 56% 14%, #fde68a, transparent),
+    radial-gradient(1px 1px at 67% 52%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 26%, #c4b5fd, transparent),
+    radial-gradient(1px 1px at 89% 70%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 93% 15%, #93c5fd, transparent),
+    radial-gradient(1px 1px at 26% 90%, #cbd5e1, transparent);
   border: 1px solid #2e343b;
   border-radius: 8px;
   overflow: hidden;
@@ -561,74 +562,58 @@ body {
   75% { transform: translateX(6px); }
 }
 
-/* Элементы Уровня 1 */
 .center-planet {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 68px;
-  height: 68px;
+  width: 74px;
+  height: 74px;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8 65%, #1e3a8a);
-  box-shadow: 0 0 22px rgba(59, 130, 246, 0.5);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
   pointer-events: none;
+}
+
+.center-planet__img {
+  width: 74px;
+  height: 74px;
+  filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.55));
+}
+
+.center-planet__label {
+  position: absolute;
+  top: 72px;
+  font-size: 12px;
+  color: #bfdbfe;
+  background-color: rgba(5, 8, 20, 0.8);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
 .space-obj {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   transform: translate(-50%, -50%);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.12s;
-}
-
-.space-obj__shape {
-  width: 34px;
-  height: 34px;
-  transition: transform 0.12s;
-}
-
-.space-obj--circle .space-obj__shape {
   border-radius: 50%;
 }
 
-.space-obj--square .space-obj__shape {
-  border-radius: 6px;
-}
-
-.space-obj--diamond .space-obj__shape {
-  width: 28px;
-  height: 28px;
-  transform: rotate(45deg);
-  border-radius: 4px;
-}
-
-.space-obj--triangle .space-obj__shape {
-  width: 0;
-  height: 0;
-  background: transparent !important;
-  border-left: 18px solid transparent;
-  border-right: 18px solid transparent;
-  border-bottom: 32px solid currentColor;
-}
-
-.space-obj--hex .space-obj__shape {
-  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+.space-obj__img {
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(148, 163, 184, 0.45));
 }
 
 .space-obj--selected {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-  border-radius: 8px;
+  outline: 2px solid #fde047;
+  outline-offset: 3px;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
 }
 
 .space-obj--stopped {
@@ -637,17 +622,17 @@ body {
 
 .space-obj__tag {
   position: absolute;
-  top: 44px;
+  top: 50px;
   white-space: nowrap;
   font-size: 12px;
-  color: #e5e7eb;
-  background-color: rgba(13, 15, 18, 0.85);
-  padding: 1px 6px;
+  color: #f3f4f6;
+  background-color: rgba(5, 8, 20, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0 6px;
   border-radius: 4px;
   pointer-events: none;
 }
 
-/* SVG для Уровней 2 и 3 */
 .arena-svg {
   width: 100%;
   height: 100%;
@@ -661,15 +646,15 @@ body {
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.9; }
-  50% { transform: scale(1.12); opacity: 0.45; }
-  100% { transform: scale(0.95); opacity: 0.9; }
+  0% { transform: scale(0.94); opacity: 0.95; }
+  50% { transform: scale(1.1); opacity: 0.65; }
+  100% { transform: scale(0.94); opacity: 0.95; }
 }
 
 .level-modal {
   position: absolute;
   inset: 0;
-  background-color: rgba(9, 12, 20, 0.9);
+  background-color: rgba(5, 8, 20, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
