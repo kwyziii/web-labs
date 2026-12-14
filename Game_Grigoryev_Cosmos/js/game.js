@@ -1,6 +1,7 @@
 (() => {
   const Storage = window.CosmosStorage;
   const Sprites = window.CosmosSprites;
+  const Sound = window.CosmosSound;
   const session = Storage.getSession();
 
   if (!session || !session.playerName) {
@@ -30,6 +31,7 @@
     arena: $('gameArena'),
     feedback: $('roundFeedback'),
     controls: $('levelControls'),
+    soundBtn: $('soundToggleBtn'),
     prevBtn: $('prevLevelBtn'),
     nextBtn: $('nextLevelBtn'),
     finishLevelBtn: $('finishLevelBtn'),
@@ -121,6 +123,7 @@
     const pts = Math.round(base * diff.multiplier);
     state.score += pts;
     state.levelScore += pts;
+    Sound.success();
     updateHud();
     return pts;
   }
@@ -129,6 +132,7 @@
     state.score -= Math.abs(pts);
     state.levelScore -= Math.abs(pts);
     state.penalties += 1;
+    Sound.error();
     ui.arena.classList.remove('arena--shake');
     void ui.arena.offsetWidth;
     ui.arena.classList.add('arena--shake');
@@ -187,6 +191,7 @@
     clearRound();
     const passed = state.levelWins >= 2 && state.levelScore > 0;
     if (passed && state.levelsPassed < state.level) state.levelsPassed = state.level;
+    if (passed) Sound.win();
 
     ui.modal.classList.remove('level-modal--hidden');
     ui.modalNextBtn.disabled = !passed;
@@ -313,6 +318,7 @@
         items.forEach(o => o.el.classList.remove('space-obj--selected'));
         selectedId = item.id;
         el.classList.add('space-obj--selected');
+        Sound.click();
       });
 
       el.addEventListener('dblclick', e => {
@@ -357,6 +363,7 @@
       if (!started) {
         started = true;
         startMs = performance.now();
+        Sound.start();
         ui.subTimer.textContent = '0.00 с';
         setFeedback(`Раунд запущен! Секундомер скроется через ${hideAt.toFixed(1)} с.`);
         rafId = requestAnimationFrame(tick);
@@ -544,6 +551,7 @@
       started = true;
       startMs = performance.now();
       lastMs = startMs;
+      Sound.start();
       nodes[0].style.cursor = 'default';
       ({ x: mx, y: my } = getSvgPos(svg, e));
       sx = mx;
@@ -572,7 +580,6 @@
         return;
       }
 
-      // Плавное следование ракеты за курсором и сглаживание угла поворота
       const dx = mx - sx;
       const dy = my - sy;
       if (Math.hypot(dx, dy) > 2) {
@@ -800,6 +807,7 @@
 
     function changeSpeed(p, delta) {
       p.speedMod = Math.max(0.15, Math.min(2.2, Number((p.speedMod + delta).toFixed(2))));
+      Sound.click();
       renderPlanet(p);
       setFeedback(`${p.name}: скорость ×${p.speedMod.toFixed(1)}.`);
     }
@@ -860,6 +868,7 @@
           const other = planets.find(o => o !== p && o.orbitIdx === idx && !o.locked);
           if (other) other.orbitIdx = p.orbitIdx;
           p.orbitIdx = idx;
+          Sound.click();
           setFeedback(`${p.name} переведена на орбиту ${idx + 1}.`);
         }
         renderPlanet(p);
@@ -869,6 +878,7 @@
           renderPlanet(p);
           const count = planets.filter(o => o.locked).length;
           if (count < planets.length) {
+            Sound.success();
             setFeedback(`${p.name} зафиксирована в секторе! (${count} из ${planets.length})`, 'ok');
           } else {
             active = false;
@@ -928,6 +938,12 @@
   }
 
   // Кнопки управления и старт
+  ui.soundBtn.addEventListener('click', () => {
+    const on = Sound.toggle();
+    ui.soundBtn.textContent = on ? 'Звук: Вкл' : 'Звук: Выкл';
+    ui.soundBtn.blur();
+  });
+
   ui.prevBtn.addEventListener('click', () => !state.finished && state.level > 1 && startLevel(state.level - 1));
   ui.nextBtn.addEventListener('click', () => !state.finished && state.level < 3 && startLevel(state.level + 1));
   ui.finishLevelBtn.addEventListener('click', () => !state.finished && openModal(true));
